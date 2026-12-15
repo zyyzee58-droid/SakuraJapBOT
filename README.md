@@ -5,7 +5,7 @@ Bot Telegram untuk Sakurajapan dengan:
 - Sambutan dan tombol Tutorial / BUY NOW.
 - Harga Rp40.000, akses seumur hidup, pembayaran satu kali.
 - QRIS melalui gambar URL HTTPS.
-- Bukti pembayaran dikirim ke admin untuk pemeriksaan manual.
+- Bukti pembayaran dikirim ke admin untuk pemeriksaan manual dan diarsipkan ke channel Telegram khusus jika `PAYMENT_PROOF_CHANNEL_ID` diisi.
 - Tombol SETUJUI / TOLAK khusus admin.
 - Database Neon PostgreSQL untuk menyimpan pengguna dan transaksi.
 
@@ -37,6 +37,7 @@ Gunakan Node.js 20 atau lebih baru.
 - `TELEGRAM_BOT_TOKEN`: token dari BotFather. Rahasiakan.
 - `TELEGRAM_WEBHOOK_SECRET`: string acak 32–64 karakter, huruf/angka/underscore/hyphen.
 - `ADMIN_TELEGRAM_ID`: default `1517168249`.
+- `PAYMENT_PROOF_CHANNEL_ID`: ID channel Telegram privat untuk arsip semua bukti pembayaran, contoh format `-1001234567890`. Tambahkan bot sebagai admin channel dengan izin mengirim pesan.
 - `DATABASE_URL`: Neon PostgreSQL connection string.
 - `APP_BASE_URL`: URL deployment bot di Vercel.
 - `APP_URL`: URL aplikasi belajar.
@@ -128,3 +129,14 @@ Fitur Pusat Bantuan menggunakan pencocokan kata kunci lokal dan tidak memerlukan
 `OPENAI_API_KEY` maupun `OPENAI_SUPPORT_MODEL`. Pengguna dapat mengirim keluhan,
 bot memberi panduan umum, dan laporan diteruskan ke admin. Admin membalas dengan
 fitur Reply pada pesan laporan di chat admin dengan bot.
+
+
+## Arsip bukti pembayaran ke channel khusus
+
+1. Buat channel Telegram privat khusus, misalnya **Arsip Pembayaran Sakurajapan**.
+2. Tambahkan bot Sakurajapan sebagai administrator channel dan izinkan bot mengirim pesan.
+3. Ambil ID channel (biasanya berformat `-100...`) menggunakan bot/alat pemeriksa ID Telegram yang tepercaya, atau dari update channel setelah bot menjadi admin.
+4. Masukkan ID tersebut ke Environment Variables Vercel dengan nama `PAYMENT_PROOF_CHANNEL_ID`.
+5. Redeploy project.
+
+Setiap foto atau dokumen bukti pembayaran yang dikirim pengguna akan diposting ke channel arsip beserta ID transaksi, nama/username, Telegram ID, dan nominal. Pesan di channel hanya untuk arsip; tombol SETUJUI/TOLAK tetap dikirim ke chat pribadi admin. Pastikan channel privat dan hanya admin tepercaya yang menjadi anggota.
