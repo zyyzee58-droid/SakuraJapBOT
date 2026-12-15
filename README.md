@@ -176,3 +176,13 @@ Contoh caption media:
 `/promo`
 `🌸 Belajar bahasa Jepang dari nol bersama Sakurajapan!`
 `Akses seumur hidup hanya Rp40.000.`
+
+
+## Panel admin promosi dengan tombol
+Kirim `/admin` ke bot dari akun admin untuk membuka panel. Pilih:
+- **PROMOSI FOTO**: bot meminta satu foto beserta caption; kirim foto dengan teks pada caption.
+- **PROMOSI VIDEO**: bot meminta satu video beserta caption; kirim video dengan teks pada caption.
+- **PROMOSI TEKS**: bot meminta teks promosi.
+- **KIRIM BANNER**: menerbitkan banner sambutan yang sudah dikonfigurasi.
+- **STATISTIK**: menampilkan ringkasan pengguna dan pembayaran.
+Setiap posting promosi otomatis mendapat tombol **MULAI BELAJAR**. Tekan **BATALKAN** untuk membatalkan pembuatan promosi. Mode promosi disimpan di database agar tetap berfungsi pada Vercel serverless.
