@@ -199,3 +199,7 @@ Setiap posting promosi otomatis mendapat tombol **MULAI BELAJAR**. Tekan **BATAL
 
 ## Tombol JOIN GRUP
 Atur `GROUP_INVITE_URL` di Vercel Environment Variables dengan link undangan grup Telegram Sakurajapan, misalnya `https://t.me/+kodeundangan` atau link grup publik `https://t.me/nama_grup`. Setelah redeploy, tombol **👥 JOIN GRUP SAKURAJAPAN** muncul pada menu utama dan membuka tautan grup.
+
+
+## Perbaikan keamanan chat
+Versi ini memproses pesan hanya dari chat pribadi (`private`). Pesan dan peristiwa di grup/channel diabaikan agar bot tidak membalas di grup/channel.
