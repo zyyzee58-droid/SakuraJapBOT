@@ -238,3 +238,10 @@ Basis pengetahuan bot diperluas dengan jawaban ringkas untuk bahasa Jepang dan b
 Versi ini menambahkan kumpulan materi lintas topik dan pencarian berdasarkan kemiripan istilah, sehingga variasi susunan pertanyaan tidak harus sama persis dengan kata kunci. Materi meliputi sains, biologi, fisika, kimia, astronomi, geografi, sejarah, matematika, teknologi, pemrograman, keamanan digital, literasi informasi, kesehatan umum, lingkungan, ekonomi dasar, karier, komunikasi, kreativitas, budaya Jepang, dan materi bahasa Jepang.
 
 **Batasan:** fitur ini bukan model AI generatif. Bot tidak memiliki akses internet, tidak otomatis mempelajari fakta baru, dan tidak dapat menjamin jawaban untuk semua pertanyaan. Jawaban berasal dari aturan dan materi lokal yang disertakan di `lib/bot.js`. Jika tidak menemukan kecocokan, bot meminta pertanyaan diperjelas daripada mengarang jawaban. Tidak membutuhkan API key atau biaya per pertanyaan.
+
+
+## Asisten Pengetahuan Offline Plus
+
+Bot memiliki kumpulan pengetahuan lokal lintas topik, pencocokan istilah berbasis token, jawaban berkategori, humor ringan pada topik santai, dan kalkulator aritmetika sederhana. Tidak ada AI API yang dipanggil dan tidak ada biaya token.
+
+**Batasan:** ini bukan model AI generatif. Bot tidak dapat menjawab semua pertanyaan, mengetahui berita/perubahan terbaru, membaca internet secara otomatis, atau mempelajari fakta baru sendiri. Kualitas jawaban bergantung pada materi lokal dan kata kunci yang cocok. Untuk informasi medis, hukum, keuangan, keselamatan, dan informasi terkini, gunakan sumber atau tenaga profesional yang berwenang.
