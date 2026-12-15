@@ -201,5 +201,40 @@ Setiap posting promosi otomatis mendapat tombol **MULAI BELAJAR**. Tekan **BATAL
 Atur `GROUP_INVITE_URL` di Vercel Environment Variables dengan link undangan grup Telegram Sakurajapan, misalnya `https://t.me/+kodeundangan` atau link grup publik `https://t.me/nama_grup`. Setelah redeploy, tombol **👥 JOIN GRUP SAKURAJAPAN** muncul pada menu utama dan membuka tautan grup.
 
 
-## Perbaikan keamanan chat
-Versi ini memproses pesan hanya dari chat pribadi (`private`). Pesan dan peristiwa di grup/channel diabaikan agar bot tidak membalas di grup/channel.
+## Balasan bot di grup
+Bot dapat membalas pertanyaan di grup/supergroup jika:
+- Pesan menyebut `@username_bot` (atur `BOT_PUBLIC_USERNAME` tanpa `@`), atau
+- Pengguna membalas salah satu pesan bot, atau
+- Pengguna mengirim `/start` atau `/help`.
+
+Bot tidak membalas semua pesan secara otomatis agar grup tidak dipenuhi spam. Jawaban grup memakai panduan kata kunci lokal. Pembelian, pengiriman bukti pembayaran, dan Pusat Bantuan pribadi tetap dilakukan melalui chat pribadi bot. Tambahkan bot ke grup dan pastikan izin mengirim pesan aktif. Jika BotFather privacy mode aktif, perintah dan mention tetap dapat diterima; untuk membaca semua pesan biasa, privacy mode harus dimatikan, tetapi konfigurasi ini tidak diperlukan untuk pola mention/reply di atas.
+
+
+## Mode grup sederhana
+Bot hanya membalas jika pengguna:
+- Menyebut `@username_bot` dalam pesan; atau
+- Menekan Reply pada pesan bot lalu menulis pertanyaan.
+
+Bot mengabaikan pesan grup lainnya. Tidak ada balasan otomatis untuk `/start` atau `/help` di grup, sehingga alur pembelian dan bantuan pribadi tetap berjalan di chat pribadi. Atur `BOT_PUBLIC_USERNAME` dengan username bot tanpa karakter `@`.
+
+
+## Asisten grup tanpa API eksternal
+Jawaban grup memakai pencocokan kata kunci dan panduan lokal di `getRuleBasedSupportAnswer()` pada `lib/bot.js`. Tidak memerlukan API AI atau biaya token. Bot merespons jika disebut dengan @username atau pengguna membalas pesan bot. Jika pertanyaan tidak cocok dengan basis pengetahuan, bot meminta pengguna memperjelas atau menghubungi admin. Tambahkan contoh jawaban baru pada fungsi tersebut untuk memperluas pengetahuan.
+
+
+## Asisten ramah dan humor ringan
+Basis pengetahuan lokal diperluas dengan sapaan, ungkapan sehari-hari, kosakata, angka, waktu, kata kerja, partikel dasar, JLPT, anime/manga, materi aplikasi, pembayaran, dan troubleshooting. Jawaban belajar tertentu diberi humor ringan secara acak; jawaban pembayaran dan kendala tetap lugas. Semua berjalan lokal tanpa API AI eksternal. Untuk menambah jawaban, edit `getRuleBasedSupportAnswer()` di `lib/bot.js`.
+
+
+### Pembaruan basis pengetahuan offline
+
+Basis pengetahuan bot diperluas dengan jawaban ringkas untuk bahasa Jepang dan bahasa lain, sains, astronomi, fisika, kimia, biologi, geografi, sejarah, matematika dasar, pemrograman, teknologi web, internet, AI, keamanan digital, produktivitas, komunikasi, karier, literasi keuangan, lingkungan, hewan, memasak, serta kesehatan umum. Semua jawaban ini memakai pencocokan kata kunci lokal dan tidak membutuhkan API eksternal atau biaya token.
+
+**Batasan:** bot ini bukan AI serbaguna dan tidak memahami semua variasi kalimat atau pertanyaan yang belum ada aturannya. Jawaban hanya muncul jika kata kunci cocok. Untuk menambah topik atau memperbaiki jawaban, edit fungsi `getRuleBasedSupportAnswer()` di `lib/bot.js`. Informasi kesehatan, keuangan, dan keselamatan bersifat umum; jangan gunakan bot sebagai pengganti tenaga profesional atau sumber resmi.
+
+
+## Asisten pengetahuan offline yang diperluas
+
+Versi ini menambahkan kumpulan materi lintas topik dan pencarian berdasarkan kemiripan istilah, sehingga variasi susunan pertanyaan tidak harus sama persis dengan kata kunci. Materi meliputi sains, biologi, fisika, kimia, astronomi, geografi, sejarah, matematika, teknologi, pemrograman, keamanan digital, literasi informasi, kesehatan umum, lingkungan, ekonomi dasar, karier, komunikasi, kreativitas, budaya Jepang, dan materi bahasa Jepang.
+
+**Batasan:** fitur ini bukan model AI generatif. Bot tidak memiliki akses internet, tidak otomatis mempelajari fakta baru, dan tidak dapat menjamin jawaban untuk semua pertanyaan. Jawaban berasal dari aturan dan materi lokal yang disertakan di `lib/bot.js`. Jika tidak menemukan kecocokan, bot meminta pertanyaan diperjelas daripada mengarang jawaban. Tidak membutuhkan API key atau biaya per pertanyaan.
