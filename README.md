@@ -110,3 +110,13 @@ Admin harus pernah membuka bot dan mengirim `/start` agar Telegram mengizinkan b
 ├── vercel.json
 └── README.md
 ```
+
+
+## Pusat Bantuan
+
+- Tombol **PUSAT BANTUAN** mengaktifkan sesi bantuan pengguna.
+- Bot memberikan jawaban otomatis berdasarkan kata kunci untuk topik pembayaran, aktivasi, login, masalah aplikasi, materi, kuis, harga, dan tutorial.
+- Jika keluhan tidak cocok dengan panduan yang tersedia, bot menyampaikan bahwa laporan perlu diperiksa admin.
+- Setiap keluhan teks diteruskan ke admin Telegram. Admin dapat membalas dengan fitur **Reply** pada pesan laporan; balasan akan diteruskan oleh bot kepada pengguna.
+- Pengguna dapat mengetik `/done` untuk mengakhiri sesi bantuan.
+- Sistem ini tidak menggunakan OpenAI, API AI, atau biaya penggunaan AI. Jawaban otomatis berbasis aturan/kata kunci dan bukan pemahaman bahasa bebas.
