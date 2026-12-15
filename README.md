@@ -245,3 +245,22 @@ Versi ini menambahkan kumpulan materi lintas topik dan pencarian berdasarkan kem
 Bot memiliki kumpulan pengetahuan lokal lintas topik, pencocokan istilah berbasis token, jawaban berkategori, humor ringan pada topik santai, dan kalkulator aritmetika sederhana. Tidak ada AI API yang dipanggil dan tidak ada biaya token.
 
 **Batasan:** ini bukan model AI generatif. Bot tidak dapat menjawab semua pertanyaan, mengetahui berita/perubahan terbaru, membaca internet secara otomatis, atau mempelajari fakta baru sendiri. Kualitas jawaban bergantung pada materi lokal dan kata kunci yang cocok. Untuk informasi medis, hukum, keuangan, keselamatan, dan informasi terkini, gunakan sumber atau tenaga profesional yang berwenang.
+
+## V9: peningkatan ketepatan pencarian pengetahuan
+
+- Pencarian pengetahuan memakai pencocokan frasa dan cakupan token yang lebih ketat.
+- Pertanyaan dengan kecocokan rendah tidak dipaksakan ke topik yang salah.
+- Jika dua topik memperoleh skor yang terlalu berdekatan, pencarian mengembalikan tidak ada kecocokan agar alur jawaban dapat meminta klarifikasi.
+- Materi yang berubah cepat (kurs, jadwal, jumlah penduduk, aturan visa) tetap harus diverifikasi melalui sumber resmi; basis data offline tidak menyediakan data real-time.
+
+Catatan: V9 ini memperbaiki mekanisme pencarian, bukan mengklaim sudah memiliki 20.000 entri terverifikasi. Penambahan 20.000 materi harus dilakukan bertahap dengan sumber dan pemeriksaan kualitas agar tidak menghasilkan jawaban duplikat atau keliru.
+
+
+## V10 — Knowledge base modular
+
+- Basis pengetahuan offline dipindahkan ke `lib/knowledge.js` agar mudah dirawat tanpa mencampur data dengan alur bot.
+- V10 menambahkan topik bahasa Jepang, tata bahasa, etika, kehidupan sehari-hari, pendidikan, pekerjaan, biaya hidup, dan keselamatan.
+- Fakta dinamis seperti kurs, upah minimum, visa, jadwal ujian, dan jadwal transportasi tidak diklaim real-time; bot diarahkan untuk memeriksa sumber resmi.
+- Pencocokan V9 dipertahankan agar bot lebih memilih tidak menjawab daripada memberikan jawaban yang tidak relevan.
+
+Jumlah entri: 807 entri dari V9 + 48 entri kurasi awal V10 = 855 entri. Target 20.000 entri belum tercapai dan perlu penambahan bertahap dengan pemeriksaan kualitas.
