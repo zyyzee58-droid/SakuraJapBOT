@@ -271,3 +271,10 @@ Jumlah entri: 807 entri dari V9 + 48 entri kurasi awal V10 = 855 entri. Target 2
 - Menambahkan jawaban khusus untuk pola ～てください, arubaito, dan ojigi.
 - Mempersempit fallback anime agar pertanyaan umum tentang Jepang tidak otomatis dijawab dengan topik anime.
 - Pertanyaan tentang pembangunan kota di Mars kini mendapat jawaban terbatas yang mengakui tantangan dan keterbatasan pengetahuan.
+
+
+## V12 — Regression fix untuk pertanyaan sampah di Jepang
+- Memulihkan jawaban khusus tentang pemilahan dan jadwal pembuangan sampah di Jepang.
+- Menambahkan variasi frasa untuk aturan, kategori, pemisahan, dan jadwal sampah.
+- Menangani topik ini sebelum pemeringkatan umum agar entri serupa tidak menyebabkan jawaban "belum ada jawaban khusus".
+- Menegaskan bahwa aturan berbeda menurut pemerintah kota/wilayah dan pengguna perlu memeriksa panduan resmi daerah tempat tinggal.
