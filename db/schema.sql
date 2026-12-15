@@ -2,6 +2,7 @@ CREATE TABLE IF NOT EXISTS users (
   telegram_id BIGINT PRIMARY KEY,
   username TEXT,
   first_name TEXT,
+  start_count INTEGER NOT NULL DEFAULT 0,
   has_lifetime_access BOOLEAN NOT NULL DEFAULT FALSE,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
@@ -43,3 +44,5 @@ CREATE TABLE IF NOT EXISTS admin_reply_sessions (
   user_telegram_id BIGINT NOT NULL,
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+ALTER TABLE users ADD COLUMN IF NOT EXISTS start_count INTEGER NOT NULL DEFAULT 0;
