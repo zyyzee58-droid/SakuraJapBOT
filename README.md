@@ -186,3 +186,12 @@ Kirim `/admin` ke bot dari akun admin untuk membuka panel. Pilih:
 - **KIRIM BANNER**: menerbitkan banner sambutan yang sudah dikonfigurasi.
 - **STATISTIK**: menampilkan ringkasan pengguna dan pembayaran.
 Setiap posting promosi otomatis mendapat tombol **MULAI BELAJAR**. Tekan **BATALKAN** untuk membatalkan pembuatan promosi. Mode promosi disimpan di database agar tetap berfungsi pada Vercel serverless.
+
+
+## Pusat bantuan: teks, foto, dan video
+- Pengguna membuka **PUSAT BANTUAN**, lalu dapat mengirim teks, foto, video, atau dokumen.
+- Bot memberi jawaban panduan otomatis untuk laporan berbentuk teks berdasarkan aturan sederhana (tanpa OpenAI).
+- Laporan dan lampiran pengguna diteruskan ke admin. Admin dapat menekan **BALAS PENGGUNA**.
+- Saat mode balas aktif, admin dapat mengirim teks, foto, video, atau dokumen. Bot meneruskan pesan tersebut ke pengguna.
+- Alternatif: admin dapat membalas langsung dengan fitur Reply Telegram pada pesan laporan admin; pesan media maupun teks akan diteruskan.
+- Untuk menjaga konteks, gunakan tombol **BALAS PENGGUNA** pada laporan terbaru sebelum mengirim balasan.
