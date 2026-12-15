@@ -312,3 +312,8 @@ Jumlah entri: 807 entri dari V9 + 48 entri kurasi awal V10 = 855 entri. Target 2
 6. Admin statistics show registered users and users currently eligible for broadcasts.
 
 Use broadcasts for relevant service updates and avoid unsolicited or excessive messaging.
+
+
+## V16 — Admin user management
+
+The `/admin` panel includes **MANAJEMEN PENGGUNA**: paginated list (8 per page), search by Telegram ID/username/first name, individual profile details, CSV export to the admin Telegram chat, and a shortcut to reply to a selected user. Access is restricted to `ADMIN_TELEGRAM_ID`. CSV contains personal account identifiers and must be kept private. The bot can only list users who have privately interacted with it; it cannot enumerate all historical group members.
