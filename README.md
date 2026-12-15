@@ -278,3 +278,10 @@ Jumlah entri: 807 entri dari V9 + 48 entri kurasi awal V10 = 855 entri. Target 2
 - Menambahkan variasi frasa untuk aturan, kategori, pemisahan, dan jadwal sampah.
 - Menangani topik ini sebelum pemeringkatan umum agar entri serupa tidak menyebabkan jawaban "belum ada jawaban khusus".
 - Menegaskan bahwa aturan berbeda menurut pemerintah kota/wilayah dan pengguna perlu memeriksa panduan resmi daerah tempat tinggal.
+
+
+## V13 — Jawaban berdasarkan maksud pertanyaan sampah
+- Memisahkan pertanyaan tentang cara membuang, kategori, dan jadwal pengambilan sampah.
+- Pertanyaan jadwal tanpa nama kota/distrik meminta lokasi, bukan memberi jadwal tebakan.
+- Pertanyaan kategori menjelaskan istilah Jepang dan contoh umum dengan catatan bahwa aturan berbeda per daerah.
+- Pertanyaan cara membuang memberi langkah umum dan mengingatkan prosedur khusus untuk barang tertentu.
