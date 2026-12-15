@@ -140,3 +140,39 @@ fitur Reply pada pesan laporan di chat admin dengan bot.
 5. Redeploy project.
 
 Setiap foto atau dokumen bukti pembayaran yang dikirim pengguna akan diposting ke channel arsip beserta ID transaksi, nama/username, Telegram ID, dan nominal. Pesan di channel hanya untuk arsip; tombol SETUJUI/TOLAK tetap dikirim ke chat pribadi admin. Pastikan channel privat dan hanya admin tepercaya yang menjadi anggota.
+
+
+## Statistik admin dan promosi channel publik
+
+### Statistik
+Admin dapat mengirim `/stats` ke bot untuk melihat:
+- jumlah pengguna unik yang pernah menekan `/start`;
+- total pemanggilan `/start`;
+- jumlah pembeli unik dengan pembayaran disetujui;
+- jumlah transaksi disetujui, menunggu, dan ditolak;
+- total nominal pembayaran yang disetujui.
+
+`start_count` akan bertambah setiap kali pengguna mengirim `/start`. Statistik tidak menghitung kunjungan website Sakurajapan; untuk itu perlu analytics pada website aplikasi.
+
+### Promosi channel publik
+1. Buat channel Telegram publik.
+2. Tambahkan bot Sakurajapan sebagai administrator dengan izin mengirim pesan.
+3. Atur `PUBLIC_PROMO_CHANNEL_ID` dengan ID channel (format umumnya `-100...`).
+4. Atur `BOT_PUBLIC_USERNAME` dengan username bot tanpa tanda `@`.
+5. Redeploy Vercel.
+6. Kirim `/promo` kepada bot dari akun admin untuk memposting banner promosi bawaan. Untuk teks sendiri, kirim `/promo teks promosi kamu`. Teks khusus dikirim sebagai teks biasa; tombol CTA menuju bot.
+
+
+### Mengirim promosi foto/video + teks
+Admin dapat membuat postingan promosi dengan mengirim media langsung ke chat bot:
+- Foto: pilih foto, isi caption yang diawali `/promo`, lalu kirim.
+- Video: pilih video, isi caption yang diawali `/promo`, lalu kirim.
+- Format caption: baris pertama `/promo`, baris berikutnya isi teks promosi.
+- File video dikirim sebagai video Telegram, foto sebagai foto; teks menjadi caption. Tombol **MULAI BELAJAR** otomatis ditambahkan.
+- Untuk postingan teks saja, kirim `/promo teks promosi kamu`.
+- Untuk promosi bawaan dengan banner sambutan, kirim `/promo`.
+
+Contoh caption media:
+`/promo`
+`🌸 Belajar bahasa Jepang dari nol bersama Sakurajapan!`
+`Akses seumur hidup hanya Rp40.000.`
