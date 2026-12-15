@@ -120,3 +120,11 @@ Admin harus pernah membuka bot dan mengirim `/start` agar Telegram mengizinkan b
 - Setiap keluhan teks diteruskan ke admin Telegram. Admin dapat membalas dengan fitur **Reply** pada pesan laporan; balasan akan diteruskan oleh bot kepada pengguna.
 - Pengguna dapat mengetik `/done` untuk mengakhiri sesi bantuan.
 - Sistem ini tidak menggunakan OpenAI, API AI, atau biaya penggunaan AI. Jawaban otomatis berbasis aturan/kata kunci dan bukan pemahaman bahasa bebas.
+
+
+## Pusat Bantuan tanpa OpenAI
+
+Fitur Pusat Bantuan menggunakan pencocokan kata kunci lokal dan tidak memerlukan
+`OPENAI_API_KEY` maupun `OPENAI_SUPPORT_MODEL`. Pengguna dapat mengirim keluhan,
+bot memberi panduan umum, dan laporan diteruskan ke admin. Admin membalas dengan
+fitur Reply pada pesan laporan di chat admin dengan bot.
