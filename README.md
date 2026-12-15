@@ -285,3 +285,10 @@ Jumlah entri: 807 entri dari V9 + 48 entri kurasi awal V10 = 855 entri. Target 2
 - Pertanyaan jadwal tanpa nama kota/distrik meminta lokasi, bukan memberi jadwal tebakan.
 - Pertanyaan kategori menjelaskan istilah Jepang dan contoh umum dengan catatan bahwa aturan berbeda per daerah.
 - Pertanyaan cara membuang memberi langkah umum dan mengingatkan prosedur khusus untuk barang tertentu.
+
+
+## V14 — Pertemanan dan hubungan lintas budaya
+- Menambahkan intent khusus untuk pertanyaan mencari pasangan/orang Jepang, cara berteman, budaya kencan, dan kalimat pembuka percakapan.
+- Jawaban menekankan bahwa tidak semua orang memiliki sifat atau preferensi yang sama.
+- Menambahkan pengingat privasi dan keselamatan saat berkenalan online maupun mempertimbangkan pertemuan.
+- Tetap offline dan tidak menambahkan API berbayar.
