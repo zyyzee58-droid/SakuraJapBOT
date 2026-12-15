@@ -37,3 +37,9 @@ CREATE TABLE IF NOT EXISTS support_messages (
   user_telegram_id BIGINT NOT NULL REFERENCES users(telegram_id) ON DELETE CASCADE,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+CREATE TABLE IF NOT EXISTS admin_reply_sessions (
+  admin_telegram_id BIGINT PRIMARY KEY,
+  user_telegram_id BIGINT NOT NULL,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
