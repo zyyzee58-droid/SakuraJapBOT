@@ -264,3 +264,10 @@ Catatan: V9 ini memperbaiki mekanisme pencarian, bukan mengklaim sudah memiliki 
 - Pencocokan V9 dipertahankan agar bot lebih memilih tidak menjawab daripada memberikan jawaban yang tidak relevan.
 
 Jumlah entri: 807 entri dari V9 + 48 entri kurasi awal V10 = 855 entri. Target 20.000 entri belum tercapai dan perlu penambahan bertahap dengan pemeriksaan kualitas.
+
+
+## V11 — Akurasi intent dan pencarian
+- Memperbaiki pencocokan kata pendek agar token `AI` tidak terbaca di dalam kata seperti `bagaimana`.
+- Menambahkan jawaban khusus untuk pola ～てください, arubaito, dan ojigi.
+- Mempersempit fallback anime agar pertanyaan umum tentang Jepang tidak otomatis dijawab dengan topik anime.
+- Pertanyaan tentang pembangunan kota di Mars kini mendapat jawaban terbatas yang mengakui tantangan dan keterbatasan pengetahuan.
