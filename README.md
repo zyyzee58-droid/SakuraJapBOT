@@ -195,3 +195,7 @@ Setiap posting promosi otomatis mendapat tombol **MULAI BELAJAR**. Tekan **BATAL
 - Saat mode balas aktif, admin dapat mengirim teks, foto, video, atau dokumen. Bot meneruskan pesan tersebut ke pengguna.
 - Alternatif: admin dapat membalas langsung dengan fitur Reply Telegram pada pesan laporan admin; pesan media maupun teks akan diteruskan.
 - Untuk menjaga konteks, gunakan tombol **BALAS PENGGUNA** pada laporan terbaru sebelum mengirim balasan.
+
+
+## Tombol JOIN GRUP
+Atur `GROUP_INVITE_URL` di Vercel Environment Variables dengan link undangan grup Telegram Sakurajapan, misalnya `https://t.me/+kodeundangan` atau link grup publik `https://t.me/nama_grup`. Setelah redeploy, tombol **👥 JOIN GRUP SAKURAJAPAN** muncul pada menu utama dan membuka tautan grup.
