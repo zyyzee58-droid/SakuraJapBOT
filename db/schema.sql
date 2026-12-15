@@ -46,3 +46,10 @@ CREATE TABLE IF NOT EXISTS admin_reply_sessions (
 );
 
 ALTER TABLE users ADD COLUMN IF NOT EXISTS start_count INTEGER NOT NULL DEFAULT 0;
+
+
+CREATE TABLE IF NOT EXISTS admin_promo_sessions (
+  admin_telegram_id BIGINT PRIMARY KEY,
+  mode TEXT NOT NULL,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
