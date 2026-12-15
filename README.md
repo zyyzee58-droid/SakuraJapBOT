@@ -292,3 +292,23 @@ Jumlah entri: 807 entri dari V9 + 48 entri kurasi awal V10 = 855 entri. Target 2
 - Jawaban menekankan bahwa tidak semua orang memiliki sifat atau preferensi yang sama.
 - Menambahkan pengingat privasi dan keselamatan saat berkenalan online maupun mempertimbangkan pertemuan.
 - Tetap offline dan tidak menambahkan API berbayar.
+
+
+## V15 — User registry and private broadcast
+
+### Data collection scope
+- The bot records Telegram ID, username, first name, and last private interaction time for people who message the bot in a private chat.
+- It does not collect a full historical list of group members. Telegram does not provide bots a complete list of everyone who has ever viewed or participated in a group.
+- Group participants are not automatically included in private broadcasts. They must open the bot and send a private message first.
+- `/stop` disables broadcast messages. `/start` re-enables them.
+- Users who block the bot or cannot be reached are marked inactive for future broadcasts.
+
+### Admin broadcast workflow
+1. Open the bot's private chat as the configured admin and send `/admin`.
+2. Choose **📣 SIARAN KE PENGGUNA**.
+3. Send text, a photo with caption, or a video with caption.
+4. Review the estimated recipient count and press **MULAI SIARAN**.
+5. The bot sends up to 20 recipients per batch. Press **LANJUTKAN BATCH** to continue or **HENTIKAN SIARAN** to stop.
+6. Admin statistics show registered users and users currently eligible for broadcasts.
+
+Use broadcasts for relevant service updates and avoid unsolicited or excessive messaging.
