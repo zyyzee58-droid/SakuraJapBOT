@@ -40,9 +40,9 @@ Gunakan Node.js 20 atau lebih baru.
 - `DATABASE_URL`: Neon PostgreSQL connection string.
 - `APP_BASE_URL`: URL deployment bot di Vercel.
 - `APP_URL`: URL aplikasi belajar.
-- `QRIS_IMAGE_URL`: URL HTTPS publik untuk gambar QRIS.
-- `WELCOME_BANNER_URL`: URL HTTPS publik banner sambutan (opsional).
-- `TUTORIAL_TEXT`: teks tutorial (opsional; gunakan `\n` untuk baris baru).
+- `QRIS_IMAGE_URL`: URL HTTPS publik untuk gambar QRIS; jika kosong, bot memakai `/qris.png` dari folder `public`.
+- `WELCOME_BANNER_URL`: URL HTTPS publik banner sambutan; jika kosong, bot memakai `/welcome-banner.png`.
+- `TUTORIAL_IMAGE_URL`: URL HTTPS publik gambar tutorial; jika kosong, bot memakai `/tutorial-install.png`.
 
 Jangan pernah commit `.env` atau mengirim token bot ke chat.
 
